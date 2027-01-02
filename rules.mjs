@@ -104,6 +104,13 @@ ${forms}
       }
     }
 
+    // أسماء الموظفين وأرقامهم: للمدير فقط
+    match /contacts/{phone} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin() && phone.matches('^9647[0-9]{9}$')
+        && request.resource.data.keys().hasOnly(['name']) && text(request.resource.data.name, 150);
+    }
+
     // تفاصيل التحويل (الرقم والحقول) للمدير فقط
     match /forwards/{token} {
       allow read: if isAdmin();
