@@ -1,9 +1,10 @@
 "use client";
 import { useId, useState } from "react";
 import { VERIFICATION } from "@/lib/fields";
-import { explain, markNotified, saveDecision, saveForward, setLink } from "@/lib/db";
+import { explain, localPhone, markNotified, saveDecision, saveForward, setLink } from "@/lib/db";
 import { when } from "@/lib/when";
 import { whatsappText } from "@/lib/message";
+import PhonePicker from "./PhonePicker";
 
 function useAction(reload) {
   const [state, setState] = useState({ busy: false, error: "", done: false });
@@ -33,7 +34,7 @@ export function Forward({ report, reload, fields, old, onClose }) {
   const before = (f) => old?.items.find((i) => i.key === f.key || i.label === f.label);
   const [preview, setPreview] = useState(false);
   const [name, setName] = useState(old?.recipient_name ?? report.data.target_name ?? "");
-  const [phone, setPhone] = useState(old ? old.recipient_phone.replace(/^964/, "0") : "");
+  const [phone, setPhone] = useState(old ? localPhone(old.recipient_phone) : "");
   const [intro, setIntro] = useState(old?.intro ?? "تحية طيبة،\nوصلتنا الملاحظة التالية، ونرجو الاطلاع عليها.");
   const [allowReply, setAllowReply] = useState(old ? Boolean(old.allow_reply) : null);
   const [picked, setPicked] = useState(() => Object.fromEntries(fields.map((f) => [f.key, old ? Boolean(before(f)) : f.share])));
@@ -73,7 +74,7 @@ export function Forward({ report, reload, fields, old, onClose }) {
       {old?.replied_at ? <p className="warn">وصل رد على هذا التحويل. التعديل ينحفظ كتحويل جديد، والرد القديم يبقى محفوظ.</p>
         : old?.notified_at && <p className="warn">الرسالة اللي انرسلت بالواتساب ما تتغير. بعد التعديل أرسلها من جديد.</p>}
       <div className="field"><label htmlFor={uid + "to"}>اسم المستلم</label><input id={uid + "to"} required value={name} onChange={(e) => setName(e.target.value)} /></div>
-      <div className="field"><label htmlFor={uid + "phone"}>رقم الواتساب</label><input id={uid + "phone"} required dir="ltr" inputMode="tel" placeholder="07701234567" value={phone} onChange={(e) => setPhone(e.target.value)} /></div>
+      <div className="field"><label htmlFor={uid + "phone"}>رقم الواتساب</label><PhonePicker id={uid + "phone"} phone={phone} onPhone={setPhone} onPick={(c) => { setName(c.name); setPhone(c.phone); }} /></div>
       <div className="field"><label htmlFor={uid + "intro"}>مقدمة الرسالة</label><textarea id={uid + "intro"} rows={3} value={intro} onChange={(e) => setIntro(e.target.value)} /></div>
       <h3>الحقول اللي تنرسل</h3>
       <p className="hint">التعديل هنا يغير الرسالة فقط، والبلاغ الأصلي يبقى مثل ما هو.</p>
