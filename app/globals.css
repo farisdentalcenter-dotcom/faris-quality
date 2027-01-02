@@ -34,6 +34,22 @@ input:not([type=radio]):not([type=checkbox]), select, textarea { width: 100%; fo
 textarea { resize: vertical; }
 [aria-invalid=true] { border-color: var(--red) !important; }
 :focus-visible { outline: 3px solid #6db5d1; outline-offset: 2px; }
+.combo { display: flex; gap: 8px; }
+.combo .btn { flex: none; padding: 9px 14px; }
+.combo svg { display: block; }
+.contacts { border: 1px solid var(--edge); border-radius: 8px; padding: 12px; margin-top: 8px; background: #fff; }
+.contacts p { margin: 0 0 12px; }
+.contacts ul { list-style: none; margin: 0 0 12px; padding: 0; max-height: 300px; overflow-y: auto; }
+.contacts li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; padding: 4px 0; }
+.contacts li + li { border-top: 1px solid var(--line); }
+.pickone { flex: 1 1 150px; min-width: 0; font: inherit; color: inherit; text-align: start; background: none; border: 0; border-radius: 8px; padding: 8px; cursor: pointer; overflow-wrap: anywhere; }
+.pickone b, .pickone small { display: block; }
+.pickone small { text-align: right; white-space: nowrap; }
+.pickone:hover, .pickone[aria-current=true] { background: var(--soft); }
+.mini { font: inherit; font-size: .87rem; font-weight: 700; color: var(--main); background: none; border: 0; border-radius: 8px; padding: 8px; min-height: 44px; cursor: pointer; }
+.mini:hover { background: var(--soft); }
+.mini.danger { color: var(--red); }
+.contact-form { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { position: relative; cursor: pointer; }
 .chip input { position: absolute; opacity: 0; inset: 0; }
